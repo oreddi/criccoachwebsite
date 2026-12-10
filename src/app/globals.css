@@ -136,6 +136,11 @@ nav.top a.l{display:none}
 #c2 .panel>p,#c2 .small{display:none}
 #c2 .panel h2{font-size:32px;margin-bottom:4px}
 #c2 .next{margin-top:8px}
+/* phones: the progress card keeps its heading and the two numbers, so the chart stays in view */
+#c3 .panel>p:not(.small){display:none}
+#c3 .panel h2{font-size:32px;margin-bottom:0}
+#c3 .stat{margin-top:8px}
+#c3 .stat b{font-size:32px}
 }
 @media(prefers-reduced-motion:reduce){.cue i{animation:none}.lab,.idx a i{transition:none}}
 @media(max-width:900px){.heroText{max-width:none}}

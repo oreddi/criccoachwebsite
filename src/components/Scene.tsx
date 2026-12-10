@@ -200,7 +200,9 @@ function perChapter(arr: number[], g: number) {
 }
 const frameShift = (g: number) => perChapter(SHIFT, g);
 /* phones: lift the picture so the batter sits above the text card at the bottom (fraction of screen height) */
-const LIFT = [0, .3, .42, 0, 0, 0, 0, 0];
+const LIFT = [0, .3, .42, .22, 0, 0, 0, 0];
+/* phones: lens zoom per chapter, so all eight weeks of the chart fit the narrow screen */
+const ZOOM_PHONE = [1, 1, 1, .68, 1, 1, 1, 1];
 function CameraRig() {
   const { camera, size } = useThree();
   const cp = useRef(new THREE.Vector3(...camAt(0)[0])), cl3 = useRef(new THREE.Vector3(...camAt(0)[1]));
@@ -224,7 +226,7 @@ function CameraRig() {
     const a = Math.abs(shift) > .005 ? Math.abs(shift) : 0, b = liftR.current > .005 ? liftR.current : 0;
     /* a bigger virtual frame, of which the screen shows one part: widen the aspect and ease the zoom
        by the same amounts so the picture only moves, without stretching or zooming */
-    cam.zoom = (W > 900 && g >= 1 ? perChapter(ZOOM, g) : 1) / (1 + b);
+    cam.zoom = (g < 1 ? 1 : W > 900 ? perChapter(ZOOM, g) : W <= 640 ? perChapter(ZOOM_PHONE, g) : 1) / (1 + b);
     cam.aspect = W * (1 + a) / (H * (1 + b));
     if (a || b) cam.setViewOffset(W * (1 + a), H * (1 + b), shift < 0 ? W * a : 0, H * b, W, H); else cam.clearViewOffset();
     store.camera = cam;
