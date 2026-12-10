@@ -199,10 +199,12 @@ function perChapter(arr: number[], g: number) {
   return f < .15 ? lerp(arr[Math.max(0, i - 1)], arr[i], ease(f / .15)) : arr[i];
 }
 const frameShift = (g: number) => perChapter(SHIFT, g);
+/* phones: lift the picture so the batter sits above the text card at the bottom (fraction of screen height) */
+const LIFT = [0, .3, .42, 0, 0, 0, 0, 0];
 function CameraRig() {
   const { camera, size } = useThree();
   const cp = useRef(new THREE.Vector3(...camAt(0)[0])), cl3 = useRef(new THREE.Vector3(...camAt(0)[1]));
-  const yawOff = useRef(0), first = useRef(true), shiftR = useRef(.4);
+  const yawOff = useRef(0), first = useRef(true), shiftR = useRef(.4), liftR = useRef(0);
   useFrame((_, dtRaw) => {
     const dt = Math.min(.05, dtRaw), g = store.g;
     const cam = camera as THREE.PerspectiveCamera;
@@ -218,11 +220,13 @@ function CameraRig() {
     const target = W <= 900 ? 0 : g < 1 ? (1 - g) * .4 : frameShift(g);
     shiftR.current += (target - shiftR.current) * (g < 1 ? 1 : 1 - Math.exp(-dt * 6));
     const shift = shiftR.current;
-    cam.zoom = W > 900 && g >= 1 ? perChapter(ZOOM, g) : 1;
-    /* widen the aspect with the offset so the picture pans without stretching */
-    const a = Math.abs(shift) > .005 ? Math.abs(shift) : 0;
-    cam.aspect = W * (1 + a) / H;
-    if (a) cam.setViewOffset(W * (1 + a), H, shift < 0 ? W * a : 0, 0, W, H); else cam.clearViewOffset();
+    liftR.current += ((W <= 640 && g >= .5 ? perChapter(LIFT, g) : 0) - liftR.current) * (1 - Math.exp(-dt * 6));
+    const a = Math.abs(shift) > .005 ? Math.abs(shift) : 0, b = liftR.current > .005 ? liftR.current : 0;
+    /* a bigger virtual frame, of which the screen shows one part: widen the aspect and ease the zoom
+       by the same amounts so the picture only moves, without stretching or zooming */
+    cam.zoom = (W > 900 && g >= 1 ? perChapter(ZOOM, g) : 1) / (1 + b);
+    cam.aspect = W * (1 + a) / (H * (1 + b));
+    if (a || b) cam.setViewOffset(W * (1 + a), H * (1 + b), shift < 0 ? W * a : 0, H * b, W, H); else cam.clearViewOffset();
     store.camera = cam;
   });
   return null;
