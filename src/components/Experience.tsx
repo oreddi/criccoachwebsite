@@ -53,7 +53,7 @@ export default function Experience() {
     <>
       <div id="stage" aria-hidden="true" style={{ display: webgl ? undefined : 'none' }}>
         {webgl && (
-          <Canvas shadows={!small} frameloop={vis ? 'always' : 'never'} dpr={small ? [1, 1.5] : [1, 2]} gl={{ antialias: false, powerPreference: 'high-performance' }}
+          <Canvas shadows={!small} frameloop={vis ? 'always' : 'never'} dpr={[1, 2]} gl={{ antialias: false, powerPreference: 'high-performance' }}
             camera={{ fov: 36, near: .05, far: 900, position: [2.1, 1.35, 2.5] }}>
             <Suspense fallback={null}><Scene small={small} /></Suspense>
           </Canvas>

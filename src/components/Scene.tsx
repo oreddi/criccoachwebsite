@@ -309,10 +309,11 @@ export default function Scene({ small }: { small: boolean }) {
       <Players small={small} />
       <CameraRig />
       <Labels />
-      <EffectComposer multisampling={small ? 0 : 4}>
+      {/* phones: sharp edges and no film grain, so the picture stays crisp on a small screen */}
+      <EffectComposer multisampling={small ? 2 : 4}>
         <Bloom intensity={small ? .45 : .6} luminanceThreshold={.82} luminanceSmoothing={.15} mipmapBlur />
         <Vignette eskil={false} offset={.25} darkness={.6} />
-        <Noise opacity={.035} />
+        {small ? <></> : <Noise opacity={.035} />}
       </EffectComposer>
     </>
   );
