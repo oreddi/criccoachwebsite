@@ -66,8 +66,10 @@ function Stadium({ small }: { small: boolean }) {
     const atx = new THREE.CanvasTexture(av); atx.wrapS = THREE.RepeatWrapping; atx.repeat.set(-14, 1); atx.colorSpace = THREE.SRGBColorSpace;
     const ads = new THREE.Mesh(new THREE.CylinderGeometry(61, 61, 1, 120, 1, true), new THREE.MeshBasicMaterial({ map: atx, side: THREE.DoubleSide })); ads.position.set(0, .5, 9); g.add(ads);
     const stand = new THREE.Mesh(new THREE.CylinderGeometry(86, 64, 17, 96, 1, true), new THREE.MeshLambertMaterial({ color: 0x18213a, side: THREE.DoubleSide })); stand.position.set(0, 9, 9); g.add(stand);
-    const N = small ? 1800 : 3600, crowd = new THREE.InstancedMesh(new THREE.BoxGeometry(.55, .7, .45), new THREE.MeshLambertMaterial(), N);
-    const pal = [0xf39a2e, 0xeef2f8, 0x2d6bd1, 0xc8102e, 0x2f8f5b, 0xf2c94c, 0x9fb3d1, 0x6b4128].map(c => new THREE.Color(c));
+    /* phones: a fuller, softer crowd, so the stands read as people and not as scattered dots */
+    const N = small ? 5200 : 3600, crowd = new THREE.InstancedMesh(small ? new THREE.BoxGeometry(.75, .85, .45) : new THREE.BoxGeometry(.55, .7, .45), new THREE.MeshLambertMaterial(), N);
+    const stand0 = new THREE.Color(0x18213a);
+    const pal = [0xf39a2e, 0xeef2f8, 0x2d6bd1, 0xc8102e, 0x2f8f5b, 0xf2c94c, 0x9fb3d1, 0x6b4128].map(c => small ? new THREE.Color(c).lerp(stand0, .5) : new THREE.Color(c));
     const dm = new THREE.Object3D();
     for (let i = 0; i < N; i++) {
       let a; do { a = rnd() * Math.PI * 2; } while (Math.abs(Math.sin(a)) < .16);
