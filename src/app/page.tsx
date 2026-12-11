@@ -80,7 +80,7 @@ export default function Home() {
                 <Batter className="hbatter" />
                 <span className="chip"><span><small>Since your last video</small><b>+0.3</b></span><em>Sample</em></span>
               </div>
-              <IPhone label="The CricCoach app showing a shot's results and the one thing to work on, with sample scores" width={290} className="hphone"><AnalysisScreen /></IPhone>
+              <IPhone label="The CricCoach app showing a shot's results and the one thing to work on, with sample scores" width={260} className="hphone"><AnalysisScreen /></IPhone>
             </div>
           </div>
         </section>
@@ -91,7 +91,7 @@ export default function Home() {
             <Head eyebrow="How it helps" title="A little better, every session." text="CricCoach fits around the practice you already do. Four simple steps, and then you go again." />
             <ol className="loop stagger" data-reveal>
               <li>
-                <div className="lvis"><IPhone landscape width={250} label="The app filming a batting shot"><RecordScreen /></IPhone></div>
+                <div className="lvis"><IPhone landscape width={210} label="The app filming a batting shot"><RecordScreen /></IPhone></div>
                 <span className="lnum">1</span>
                 <h3>Film your shot</h3>
                 <p>Stand your iPhone up at the nets and film one ball, one shot. Or pick a video you already have.</p>
@@ -133,7 +133,7 @@ export default function Home() {
             <div className="pstage" data-reveal>
               <span className="fchip f1"><small>Since your last video</small><b className="up">+0.3</b></span>
               <span className="fchip f2"><small>Today and this week</small><b>4 videos</b></span>
-              <IPhone width={260} label="The progress screen with a sample score trend and recent sessions"><ProgressScreen /></IPhone>
+              <IPhone width={236} label="The progress screen with a sample score trend and recent sessions"><ProgressScreen /></IPhone>
               <span className="fchip f3"><small>Work on this</small><b>{WORK.name}</b></span>
               <span className="fchip f4"><small>Recent session</small><b>Cover drive · 3.8</b></span>
             </div>
@@ -148,7 +148,7 @@ export default function Home() {
             <div className="cwide" data-reveal>
               <div className="stagecard coachcard sendloop">
                 <Browser label="The CricCoach coach website, with a player’s video playing and the coach writing a sample note on one moment"><CoachWebScreen /></Browser>
-                <IPhone width={200} label="A player's phone showing a sample note from their coach" className="cphone"><CoachNotesScreen /></IPhone>
+                <IPhone width={180} label="A player's phone showing a sample note from their coach" className="cphone"><CoachNotesScreen /></IPhone>
               </div>
             </div>
             <ul className="trio stagger" data-reveal>
@@ -238,7 +238,7 @@ export default function Home() {
                 <Store tone="light" />
               </div>
               <div className="cpeek" aria-hidden="true">
-                <IPhone width={280} label="The progress screen in the app, with sample data"><ProgressScreen /></IPhone>
+                <IPhone width={250} label="The progress screen in the app, with sample data"><ProgressScreen /></IPhone>
               </div>
             </div>
           </div>
