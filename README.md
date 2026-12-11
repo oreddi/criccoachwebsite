@@ -1,6 +1,6 @@
 # CricCoach website
 
-The public marketing site for CricCoach, an iPhone app that gives cricket batting feedback from one video. It is one static page: navigation, hero, how it works, batting analysis (the eight moments and what the player gets for each), progress, coach connection, filming guide, pricing, FAQ, closing call and footer. Each topic appears once.
+The public marketing site for CricCoach, an iPhone app that gives cricket batting feedback from one video. It is one static page of full-screen panels, each with a picture card on one side and a list on the other: hero, how it works, batting analysis (the eight moments, tap one to see it in the phone), your journey, coach connection, filming guide, pricing, FAQ, then a get-started card and the footer. Each topic appears once.
 
 Earlier versions are kept in git: the 3D site in the branch `backup/3d-site` and the tag `v1-3d-site`.
 
@@ -34,7 +34,7 @@ npm run lint
 | `src/components/Figure.tsx` | The batter figure in eight poses, with body lines |
 | `src/components/devices.tsx` | iPhone frame, browser frame and the "Sample" tag |
 | `src/components/screens.tsx` | The app screens recreated in HTML: analysis, moment detail, record, gallery, progress, coach notes, coach website |
-| `src/components/MomentStudio.tsx` | Strip of eight moments; the selected one shows in the phone with what the player gets |
+| `src/components/MomentStudio.tsx` | Eight moment cards beside one phone; the selected moment shows in the phone |
 | `src/components/FilmingDiagram.tsx` | The camera position diagram |
 | `public/batter.png` | The batter silhouette from the app |
 

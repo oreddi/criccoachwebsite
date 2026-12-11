@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import Logo from './Logo';
 import { NAV, STORE_CTA } from '@/content/site';
 
-/** Sticky navigation. Clear over the dark hero, light once the page scrolls; a menu button on small screens. */
+/** Sticky light navigation, with a line under it once the page scrolls; a menu button on small screens. */
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
@@ -19,9 +19,9 @@ export default function Navbar() {
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   }, [open]);
-  const tone = solid || open ? 'light' : 'dark';
+  const tone = 'light';
   return (
-    <header className={`nav ${tone}${open ? ' open' : ''}`}>
+    <header className={`nav ${tone}${solid || open ? ' solid' : ''}${open ? ' open' : ''}`}>
       <div className="wrap navin">
         <a href="#top" className="navlogo" aria-label="CricCoach, back to top"><Logo tone={tone} /></a>
         <nav aria-label="Main" className="navlinks">
