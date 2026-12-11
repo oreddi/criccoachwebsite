@@ -1,6 +1,6 @@
 # CricCoach website
 
-The public marketing site for CricCoach. It is a single, light page that explains the app and shows its main screens: the result of one shot, the eight moments, progress and coach notes. It also covers how to film a shot, the plans and common questions.
+The public marketing site for CricCoach. One page: a dark opening with three of the app's screens, then a light page with how it works, a grid of features, plans, questions and a closing call. It shows the app's main screens: the result of one shot, the eight moments, progress and coach notes.
 
 The earlier 3D version of the site is kept in the branch `backup/3d-site` and the tag `v1-3d-site`.
 

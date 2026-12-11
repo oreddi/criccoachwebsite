@@ -28,7 +28,7 @@ export function PoseFrame({ big = false }: { big?: boolean }) {
   );
 }
 
-function Dots({ n, tone }: { n: number; tone: 'good' | 'okay' | 'work' }) {
+export function Dots({ n, tone }: { n: number; tone: 'good' | 'okay' | 'work' }) {
   return <span className={`dots ${tone}`}>{[1, 2, 3, 4, 5].map(i => <i key={i} className={i <= n ? 'on' : ''} />)}</span>;
 }
 
