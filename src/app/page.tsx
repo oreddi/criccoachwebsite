@@ -114,7 +114,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="sec alt" id="features">
+        <section className="sec mint" id="features">
           <div className="wrap feat" data-reveal>
             <div className="ftext">
               <span className="eyebrow">Moments</span>
@@ -133,7 +133,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="sec">
+        <section className="sec cream">
           <div className="wrap feat rev" data-reveal>
             <div className="ftext">
               <span className="eyebrow">Progress</span>
@@ -152,7 +152,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="sec alt" id="coaches">
+        <section className="sec sky" id="coaches">
           <div className="wrap feat" data-reveal>
             <div className="ftext">
               <span className="eyebrow">For players and coaches</span>
@@ -171,7 +171,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="sec" id="tips">
+        <section className="sec sand" id="tips">
           <div className="wrap">
             <div className="head" data-reveal>
               <span className="eyebrow">Get the best result</span>
@@ -186,7 +186,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="sec alt" id="plans">
+        <section className="sec dark" id="plans">
           <div className="wrap">
             <div className="head" data-reveal>
               <span className="eyebrow">Plans</span>
