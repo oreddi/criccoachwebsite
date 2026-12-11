@@ -1,6 +1,6 @@
 # CricCoach website
 
-The public marketing site for CricCoach, an iPhone app that gives cricket batting feedback from one video. It is one static page with 13 sections: navigation, hero, product introduction, the eight moments, what the player receives, how it works, progress, coach connection, filming guide, pricing, FAQ, closing call and footer.
+The public marketing site for CricCoach, an iPhone app that gives cricket batting feedback from one video. It is one static page: navigation, hero, how it works, batting analysis (the eight moments and what the player gets for each), progress, coach connection, filming guide, pricing, FAQ, closing call and footer. Each topic appears once.
 
 Earlier versions are kept in git: the 3D site in the branch `backup/3d-site` and the tag `v1-3d-site`.
 
@@ -25,7 +25,7 @@ npm run lint
 | File | What it holds |
 | --- | --- |
 | `src/content/site.ts` | All facts and repeated copy: links, the eight moments and their sample scores and tips, filming tips, plans, billing line, FAQ |
-| `src/app/page.tsx` | The 13 sections in order, with each section's headline and text |
+| `src/app/page.tsx` | The sections in order, with each section's headline and text |
 | `src/app/globals.css` | The design system (colours and type at the top) and every section's layout |
 | `src/app/layout.tsx` | Font, page title, description, Open Graph and Twitter details |
 | `src/app/icon.svg`, `opengraph-image.tsx`, `twitter-image.tsx` | Favicon and the images shown when the site is shared |
@@ -34,7 +34,7 @@ npm run lint
 | `src/components/Figure.tsx` | The batter figure in eight poses, with body lines |
 | `src/components/devices.tsx` | iPhone frame, browser frame and the "Sample" tag |
 | `src/components/screens.tsx` | The app screens recreated in HTML: analysis, moment detail, record, gallery, progress, coach notes, coach website |
-| `src/components/MomentExplorer.tsx` | Pick a moment, the phone shows it |
+| `src/components/MomentStudio.tsx` | Strip of eight moments; the selected one shows in the phone with what the player gets |
 | `src/components/FilmingDiagram.tsx` | The camera position diagram |
 | `public/batter.png` | The batter silhouette from the app |
 

@@ -1,11 +1,10 @@
 import FilmingDiagram from '@/components/FilmingDiagram';
-import Figure from '@/components/Figure';
 import Logo from '@/components/Logo';
-import MomentExplorer from '@/components/MomentExplorer';
+import MomentStudio from '@/components/MomentStudio';
 import Navbar from '@/components/Navbar';
 import Reveal from '@/components/Reveal';
-import { Browser, IPhone, SampleTag } from '@/components/devices';
-import { AnalysisScreen, Batter, CoachNotesScreen, CoachWebScreen, Dots, GalleryScreen, ProgressScreen, RecordScreen } from '@/components/screens';
+import { Browser, IPhone } from '@/components/devices';
+import { AnalysisScreen, Batter, CoachNotesScreen, CoachWebScreen, Dots, ProgressScreen, RecordScreen } from '@/components/screens';
 import { BILLING, FAQ, FILMING_TIPS, LINKS, MOMENTS, NAV, PLAN_INCLUDES, PLANS, STORE_CTA } from '@/content/site';
 
 const APPLE = 'M14.6 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C4 4.8 2.4 5.8 1.5 7.4c-1.9 3.2-.5 8 1.3 10.6.9 1.3 1.9 2.7 3.3 2.6 1.3-.1 1.8-.8 3.4-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.9-1.1-2.9-4.4zM12 2.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z';
@@ -42,7 +41,7 @@ export default function Home() {
       <Navbar />
 
       <main id="main">
-        {/* 2 — Hero */}
+        {/* Hero */}
         <section className="hero" id="top">
           <div className="wrap heroin">
             <div className="htext">
@@ -68,113 +67,33 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 3 — Product introduction */}
-        <section className="sec" id="analysis">
-          <div className="wrap">
-            <Head eyebrow="Meet CricCoach" title="Your shot, moment by moment." text="One batting video gives you a closer look at the key moments that make up your shot. See what went well, what needs attention and what to work on next." />
-            <div data-reveal><MomentExplorer /></div>
-            <p className="note-sample">Tap a moment to see it in the app. Scores and tips are sample data.</p>
-          </div>
-        </section>
-
-        {/* 4 — The eight moments */}
-        <section className="sec dark moments" id="moments">
-          <div className="wrap">
-            <Head dark eyebrow="Break it down" title="One shot. Eight moments to understand." text="Every batting shot has a sequence of movements. CricCoach looks at eight key moments to help you understand your technique." />
-            <ol className="timeline" data-reveal>
-              {MOMENTS.map((m, i) => (
-                <li key={m.n} style={{ '--i': i } as React.CSSProperties}>
-                  <div className="tframe"><Figure pose={m.pose} tone="dark" focus={m.n === 2 ? 'head' : m.n === 5 ? 'feet' : undefined} /></div>
-                  <span className="tdot" aria-hidden="true" />
-                  <span className="tnum">{String(m.n).padStart(2, '0')}</span>
-                  <h3>{m.name}</h3>
-                  <p>{m.line}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* 5 — What the player receives */}
-        <section className="sec" id="results">
-          <div className="wrap">
-            <Head center title="What went well and what to work on." text="Get a clearer view of your batting with moment photos, scores and short tips." />
-            <div className="trio3" data-reveal>
-              <article className="demo">
-                <div className="dvis saw">
-                  <div className="dphoto"><Figure pose="contact" focus="hands" /></div>
-                  <div className="dsaw"><small>What we saw</small><p>Head over the ball at contact</p></div>
-                </div>
-                <span className="dlabel">A · What we saw</span>
-                <p>See the moment that CricCoach picked out.</p>
-              </article>
-              <article className="demo">
-                <div className="dvis scores">
-                  {MOMENTS.filter(m => m.score).slice(0, 5).map(m => (
-                    <div key={m.n} className="drow"><span>{m.name}</span><Dots n={m.score!} tone={m.tone!} /></div>
-                  ))}
-                </div>
-                <span className="dlabel">B · Moment scores</span>
-                <p>Each clear moment gets a score from 1 to 5.</p>
-              </article>
-              <article className="demo">
-                <div className="dvis work">
-                  <div className="workcard big">
-                    <small>What to work on</small>
-                    <b>Footwork</b>
-                    <Dots n={2} tone="work" />
-                    <p>Step your front foot closer to the line of the ball so your head stays over it.</p>
-                  </div>
-                </div>
-                <span className="dlabel">C · What to work on</span>
-                <p>Focus on one thing to work on next.</p>
-              </article>
+        {/* How it works */}
+        <section className="sec" id="how">
+          <div className="wrap howsplit">
+            <div className="howvis" data-reveal>
+              <IPhone landscape width={520} label="Recording a batting shot in CricCoach, with the phone held sideways"><RecordScreen /></IPhone>
             </div>
-            <p className="note-sample center">All scores and tips shown are sample data.</p>
-
-            <div className="unclear" data-reveal>
-              <div className="utext">
-                <h3>Not every moment is clear.</h3>
-                <p>When a moment cannot be clearly seen, CricCoach shows &lsquo;Not shown&rsquo; or &lsquo;Not judged&rsquo; instead of guessing.</p>
-              </div>
-              <div className="urows">
-                <div className="urow"><span className="uthumb" /><span><b>Trigger</b><em>The video starts after this moment.</em></span><i>Not shown</i></div>
-                <div className="urow"><span className="uthumb" /><span><b>Contact</b><em>The ball cannot be seen reaching the bat.</em></span><i>Not judged</i></div>
-                <SampleTag className="uright" />
-              </div>
+            <div>
+              <Head eyebrow="How it works" title="Film one shot, get your results." text="Getting started is simple." />
+              <ol className="steps" data-reveal>
+                <li><span>01</span><div><b>Record Swing</b><p>Film one batting shot using your iPhone.</p></div></li>
+                <li><span>02</span><div><b>Or upload from Gallery</b><p>Choose a batting video already saved on your phone.</p></div></li>
+                <li><span>03</span><div><b>Review your shot</b><p>See your eight moments, scores, photos and tips.</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
 
-        {/* 6 — How it works */}
-        <section className="sec tint" id="how">
+        {/* Batting analysis: the eight moments and what you get for each */}
+        <section className="sec dark moments" id="analysis">
           <div className="wrap">
-            <Head center title="Film one shot, get your results." text="Getting started is simple." />
-            <ol className="how" data-reveal>
-              <li>
-                <div className="hvis"><IPhone landscape width={420} label="Recording a batting shot with the phone held sideways"><RecordScreen /></IPhone></div>
-                <span className="hn">01</span>
-                <h3>Record Swing</h3>
-                <p>Film one batting shot using your iPhone.</p>
-              </li>
-              <li>
-                <div className="hvis"><IPhone width={210} label="Choosing a batting video from the gallery"><GalleryScreen /></IPhone></div>
-                <span className="hn">02 <em>or</em></span>
-                <h3>Upload from Gallery</h3>
-                <p>Choose a batting video already saved on your phone.</p>
-              </li>
-              <li>
-                <div className="hvis"><IPhone width={210} label="The results of a shot, with sample scores"><AnalysisScreen /></IPhone></div>
-                <span className="hn">03</span>
-                <h3>Review your shot</h3>
-                <p>See your eight moments, scores, photos and tips.</p>
-              </li>
-            </ol>
+            <Head dark eyebrow="Batting analysis" title="Your shot, moment by moment." text="Every batting shot has a sequence of movements. CricCoach looks at eight key moments and shows you what went well and what to work on." />
+            <div data-reveal><MomentStudio /></div>
           </div>
         </section>
 
-        {/* 7 — Progress */}
-        <section className="sec" id="progress">
+        {/* Progress */}
+        <section className="sec tint" id="progress">
           <div className="wrap split">
             <div>
               <Head eyebrow="Your journey" title="See how your batting changes over time." text="Every video adds to your history, giving you a way to look back at your sessions and see how your scores change." />
@@ -192,7 +111,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 8 — Coach connection */}
+        {/* Coach connection */}
         <section className="sec dark coach" id="coaches">
           <div className="wrap">
             <Head dark center eyebrow="Better together" title="Your coach. Your shots. One shared view." text="Connect with your coach using their coach code. They can review your videos on the CricCoach coach website and send feedback on the exact moment of your shot." />
@@ -225,7 +144,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 9 — Filming guide */}
+        {/* Filming guide */}
         <section className="sec" id="filming">
           <div className="wrap">
             <Head eyebrow="Getting the video right" title="A better video helps CricCoach see more." text="Follow these five simple tips when recording your batting shot." />
@@ -240,7 +159,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 10 — Pricing */}
+        {/* Pricing */}
         <section className="sec tint" id="pricing">
           <div className="wrap">
             <Head center eyebrow="Plans" title="Choose how many shots you want to review." text="Start with the free plan or choose a monthly plan that fits your practice." />
@@ -259,7 +178,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 11 — FAQ */}
+        {/* FAQ */}
         <section className="sec" id="faq">
           <div className="wrap faqwrap">
             <Head title="Good questions. Clear answers." />
@@ -275,23 +194,20 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 12 — Final call */}
+        {/* Closing call */}
         <section className="final">
-          <div className="wrap finalin" data-reveal>
+          <div className="wrap finalin center" data-reveal>
             <div className="ftext">
               <h2>Your shot has eight moments. Make each one count.</h2>
               <p>Film one shot, understand your batting and find out what to work on next.</p>
               <Store tone="light" />
               <span className="tagline">Built for cricketers. Made for improvement.</span>
             </div>
-            <div className="fseq" aria-hidden="true">
-              {(['backlift', 'footwork', 'contact', 'follow'] as const).map(p => <Figure key={p} pose={p} tone="dark" ground={false} />)}
-            </div>
           </div>
         </section>
       </main>
 
-      {/* 13 — Footer */}
+      {/* Footer */}
       <footer className="foot">
         <div className="wrap footgrid">
           <div className="fbrand">
