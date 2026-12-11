@@ -1,6 +1,6 @@
 # CricCoach website
 
-The public marketing site for CricCoach, an iPhone app that gives cricket batting feedback from one video. It is one static page of full-screen panels, each with a picture card on one side and a list on the other: hero, how it works, batting analysis (the eight moments, tap one to see it in the phone), your journey, coach connection, filming guide, pricing, FAQ, then a get-started card and the footer. Each topic appears once.
+The public marketing site for CricCoach, an iPhone app that helps cricketers bat better than yesterday: film a shot, see what went well and the one thing to work on, follow your progress over time, and share it with your coach. It is one static page in a friendly, warm style, and every section has its own centred layout (no picture cards that swap sides). Sections: hero (still, nothing moves), how it helps (four steps in a row), progress (deep green band), with your coach, what CricCoach looks at (the eight moments, kept small), filming tips, plans, FAQ, closing card and footer. Earlier designs are kept as git tags v1-3d-site, v2-panels-site, v3-bold-bento, v4-motion-lab and v5-app-style.
 
 Earlier versions are kept in git: the 3D site in the branch `backup/3d-site` and the tag `v1-3d-site`.
 
@@ -34,8 +34,6 @@ npm run lint
 | `src/components/Figure.tsx` | The batter figure in eight poses, with body lines |
 | `src/components/devices.tsx` | iPhone frame, browser frame and the "Sample" tag |
 | `src/components/screens.tsx` | The app screens recreated in HTML: analysis, moment detail, record, gallery, progress, coach notes, coach website |
-| `src/components/MomentStudio.tsx` | Eight moment cards beside one phone; the selected moment shows in the phone; plays through the moments by itself until tapped |
-| `src/components/HowStory.tsx` | How it works: the phone films a swing, checks it, shows the scores, then the gallery path; the matching step lights up |
 | `src/components/motion.tsx` | Shared motion: on-screen check, reduced-motion check, the animated batting swing |
 | `src/components/FilmingDiagram.tsx` | The camera position diagram |
 | `public/batter.png` | The batter silhouette from the app |

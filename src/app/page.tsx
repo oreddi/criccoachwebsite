@@ -1,12 +1,11 @@
 import FilmingDiagram from '@/components/FilmingDiagram';
-import HowStory from '@/components/HowStory';
+import Figure from '@/components/Figure';
 import Logo from '@/components/Logo';
-import MomentStudio from '@/components/MomentStudio';
 import Navbar from '@/components/Navbar';
 import Reveal from '@/components/Reveal';
-import { Browser, IPhone } from '@/components/devices';
-import { AnalysisScreen, Batter, CoachNotesScreen, CoachWebScreen, Dots, MomentScreen, ProgressScreen } from '@/components/screens';
-import { BILLING, FAQ, FILMING_TIPS, LINKS, MOMENTS, NAV, PLAN_INCLUDES, PLANS, STORE_CTA } from '@/content/site';
+import { Browser, IPhone, SampleTag } from '@/components/devices';
+import { AnalysisScreen, Batter, CoachNotesScreen, CoachWebScreen, Dots, ProgressScreen, RecordScreen } from '@/components/screens';
+import { BILLING, FAQ, FILMING_TIPS, LINKS, MOMENTS, NAV, PLAN_INCLUDES, PLANS, STORE_CTA, TREND } from '@/content/site';
 
 const APPLE = 'M14.6 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C4 4.8 2.4 5.8 1.5 7.4c-1.9 3.2-.5 8 1.3 10.6.9 1.3 1.9 2.7 3.3 2.6 1.3-.1 1.8-.8 3.4-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.9-1.1-2.9-4.4zM12 2.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z';
 
@@ -20,7 +19,7 @@ function Store({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
   );
 }
 
-function Head({ eyebrow, title, text, center = false, dark = false }: { eyebrow?: string; title: string; text?: string; center?: boolean; dark?: boolean }) {
+function Head({ eyebrow, title, text, center = true, dark = false }: { eyebrow?: string; title: string; text?: string; center?: boolean; dark?: boolean }) {
   return (
     <div className={`head${center ? ' center' : ''}${dark ? ' dark' : ''}`} data-reveal>
       {eyebrow && <span className="eyebrow">{eyebrow}</span>}
@@ -34,17 +33,21 @@ function Check() {
   return <svg className="check" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" /><path d="M6 10.4l2.6 2.6L14 7.6" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
-/** One full-screen section: a picture card on one side, the words on the other. flip puts the picture on the right. */
-function Panel({ id, tint, flip, wide, visual, children }: { id: string; tint?: boolean; flip?: boolean; wide?: boolean; visual: React.ReactNode; children: React.ReactNode }) {
+/** A small score trend for the loop card. */
+function Spark() {
+  const x = (i: number) => 8 + (i * 204) / (TREND.length - 1);
+  const y = (v: number) => 96 - (v - 1) * 24;
+  const d = TREND.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('');
   return (
-    <section className={tint ? 'panel tint' : 'panel'} id={id}>
-      <div className={`wrap pgrid${flip ? ' flip' : ''}${wide ? ' wide' : ''}`}>
-        <div className="pvisual" data-reveal>{visual}</div>
-        <div className="ptext">{children}</div>
-      </div>
-    </section>
+    <svg className="spark" viewBox="0 0 220 110" aria-hidden="true">
+      <path d={`${d}L${x(TREND.length - 1)} 104L8 104Z`} fill="#DDF0E5" />
+      <path className="trendline" d={d} pathLength={1} fill="none" stroke="#0E7A4F" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={x(TREND.length - 1)} cy={y(TREND[TREND.length - 1])} r="6" fill="#0E7A4F" stroke="#fff" strokeWidth="3" />
+    </svg>
   );
 }
+
+const WORK = MOMENTS.find(m => m.tone === 'work')!;
 
 export default function Home() {
   return (
@@ -54,112 +57,141 @@ export default function Home() {
       <Navbar />
 
       <main id="main">
-        {/* Hero */}
+        {/* Hero (still, no animation) */}
         <section className="panel hero" id="top">
           <div className="wrap pgrid">
             <div className="htext">
-              <h1>Every moment of your shot, scored.</h1>
-              <p className="lede">Film one batting shot on your iPhone. CricCoach breaks it into eight key moments, shows you what went well and what to work on.</p>
+              <span className="eyebrow">Your batting companion</span>
+              <h1>Bat better than yesterday.</h1>
+              <p className="lede">Film a shot at the nets. CricCoach shows you what went well, the one thing to work on next, and how your batting changes over time. And your coach can watch and help.</p>
               <div className="ctas">
                 <Store />
-                <a className="textlink" href="#how">See how it works <span aria-hidden="true">→</span></a>
+                <a className="textlink" href="#how">See how it helps <span aria-hidden="true">→</span></a>
               </div>
-              <ul className="facts">
-                <li><b>1</b>video of one shot</li>
-                <li><b>8</b>key moments</li>
-                <li><b>1–5</b>score for each moment</li>
+              <ul className="hchips">
+                <li><Check />Feedback on your own shot</li>
+                <li><Check />One thing to work on next</li>
+                <li><Check />Your coach, connected</li>
               </ul>
             </div>
             <div className="hvisual">
               <div className="scene" aria-hidden="true">
                 <span className="lamp" />
                 <Batter className="hbatter" />
-                <span className="chip"><b>Stance</b><Dots n={4} tone="good" /><em>Sample</em></span>
-                <ol className="ticks">
-                  {MOMENTS.map(m => <li key={m.n} className={m.n === 1 ? 'on' : ''}><i />{m.n}</li>)}
-                </ol>
+                <span className="chip"><span><small>Since your last video</small><b>+0.3</b></span><em>Sample</em></span>
               </div>
-              <IPhone label="The CricCoach app showing a shot broken into eight moments, with sample scores" width={290} className="hphone"><AnalysisScreen /></IPhone>
+              <IPhone label="The CricCoach app showing a shot's results and the one thing to work on, with sample scores" width={290} className="hphone"><AnalysisScreen /></IPhone>
             </div>
           </div>
         </section>
 
-        {/* How it works */}
+        {/* How it helps: the improvement loop */}
         <section className="panel" id="how">
           <div className="wrap">
-            <HowStory>
-              <Head eyebrow="How it works" title="Film one shot, get your results." text="Getting started is simple." />
-            </HowStory>
-          </div>
-        </section>
-
-        {/* Batting analysis: the eight moments, one phone */}
-        <section className="panel tint" id="analysis">
-          <div className="wrap">
-            <MomentStudio>
-              <Head eyebrow="Batting analysis" title="Your shot, moment by moment." text="CricCoach looks at eight key moments of your shot. Tap one to see what the app shows you." />
-            </MomentStudio>
+            <Head eyebrow="How it helps" title="A little better, every session." text="CricCoach fits around the practice you already do. Four simple steps, and then you go again." />
+            <ol className="loop" data-reveal>
+              <li>
+                <div className="lvis"><IPhone landscape width={250} label="The app filming a batting shot"><RecordScreen /></IPhone></div>
+                <span className="lnum">1</span>
+                <h3>Film your shot</h3>
+                <p>Stand your iPhone up at the nets and film one ball, one shot. Or pick a video you already have.</p>
+              </li>
+              <li>
+                <div className="lvis">
+                  <div className="mini">
+                    {[MOMENTS[0], MOMENTS[1], MOMENTS[5]].map(m => <div key={m.n} className="mirow"><b>{m.name}</b><Dots n={m.score!} tone={m.tone!} /></div>)}
+                    <SampleTag />
+                  </div>
+                </div>
+                <span className="lnum">2</span>
+                <h3>See what went well</h3>
+                <p>CricCoach checks your shot and scores each moment it can see clearly, so you know your strengths.</p>
+              </li>
+              <li>
+                <div className="lvis">
+                  <div className="workcard lwork"><small>What to work on</small><b>{WORK.name}</b><p>{WORK.tip}</p></div>
+                </div>
+                <span className="lnum">3</span>
+                <h3>Work on one thing</h3>
+                <p>You get one clear thing to practise next, with a photo of that moment from your own video.</p>
+              </li>
+              <li>
+                <div className="lvis"><div className="mini spk"><span className="spkhead"><b>Your scores</b><SampleTag /></span><Spark /><span className="up">+0.3 since your last video</span></div></div>
+                <span className="lnum">4</span>
+                <h3>Film again, see the change</h3>
+                <p>Every video joins your history, so you can see how your batting moves from one session to the next.</p>
+              </li>
+            </ol>
+            <p className="note-sample center">All scores shown are sample data.</p>
           </div>
         </section>
 
         {/* Progress */}
-        <Panel id="progress" visual={
-          <><div className="stagecard"><IPhone width={280} label="The progress screen with a sample score trend and recent sessions"><ProgressScreen /></IPhone></div><p className="note-sample center">Sample data</p></>
-        }>
-          <Head eyebrow="Your journey" title="See how your batting changes over time." text="Every video adds to your history, giving you a way to look back at your sessions and see how your scores change." />
-          <ul className="features" data-reveal>
-            <li><span className="fi f-trend" aria-hidden="true" /><b>Score trend</b><p>Your scores across every video you film.</p></li>
-            <li><span className="fi f-week" aria-hidden="true" /><b>Today and this week</b><p>What you filmed in today&apos;s and this week&apos;s practice.</p></li>
-            <li><span className="fi f-last" aria-hidden="true" /><b>Since your last video</b><p>How your latest shot compares with the one before.</p></li>
-            <li><span className="fi f-list" aria-hidden="true" /><b>Recent sessions</b><p>Go back to any session and its moments.</p></li>
-          </ul>
-        </Panel>
+        <section className="panel band" id="progress">
+          <div className="wrap">
+            <Head dark eyebrow="Your progress" title="See how far you’ve come." text="Every shot you film is saved. Your score trend, this week’s practice and how your latest shot compares with the one before, all in one place." />
+            <div className="pstage" data-reveal>
+              <span className="fchip f1"><small>Since your last video</small><b className="up">+0.3</b></span>
+              <span className="fchip f2"><small>Today and this week</small><b>4 videos</b></span>
+              <IPhone width={260} label="The progress screen with a sample score trend and recent sessions"><ProgressScreen /></IPhone>
+              <span className="fchip f3"><small>Work on this</small><b>{WORK.name}</b></span>
+              <span className="fchip f4"><small>Recent session</small><b>Cover drive · 3.8</b></span>
+            </div>
+            <p className="note-sample center light">Sample data</p>
+          </div>
+        </section>
 
-        {/* Coach connection */}
-        <Panel id="coaches" tint flip wide visual={
-          <div className="stagecard coachcard sendloop">
-            <Browser label="The CricCoach coach website, with a player’s video playing and the coach writing a sample note on one moment"><CoachWebScreen /></Browser>
-            <IPhone width={190} label="A player's phone showing a sample note from their coach" className="cphone"><CoachNotesScreen /></IPhone>
-          </div>
-        }>
-          <Head eyebrow="Better together" title="Your coach. Your shots. One shared view." text="Connect with your coach using their coach code. They can watch your videos on the CricCoach coach website and send feedback on the exact moment of your shot." />
-          <div className="rolelist" data-reveal>
-            <div>
-              <h3>For players</h3>
-              <ul>
-                <li><Check />Enter your coach&apos;s code</li>
-                <li><Check />Share your videos with your connected coach</li>
-                <li><Check />Receive written or voice notes</li>
-                <li><Check />Get an alert when your shot is ready</li>
-                <li><Check />Get an alert when a coach note arrives</li>
-              </ul>
+        {/* Coach */}
+        <section className="panel" id="coaches">
+          <div className="wrap">
+            <Head eyebrow="With your coach" title="Your coach sees what you see." text="Connect with your coach using their coach code. They watch your videos on the CricCoach coach website and send notes on the exact moment of your shot, so you know what to fix before your next session." />
+            <div className="cwide" data-reveal>
+              <div className="stagecard coachcard sendloop">
+                <Browser label="The CricCoach coach website, with a player’s video playing and the coach writing a sample note on one moment"><CoachWebScreen /></Browser>
+                <IPhone width={200} label="A player's phone showing a sample note from their coach" className="cphone"><CoachNotesScreen /></IPhone>
+              </div>
             </div>
-            <div>
-              <h3>For coaches</h3>
-              <ul>
-                <li><Check />Watch connected players&apos; videos on the coach website</li>
-                <li><Check />Review the batting moments</li>
-                <li><Check />Send written or voice notes on the exact moment</li>
-                <li><Check />Agree with the app&apos;s note where it is right</li>
-              </ul>
-            </div>
+            <ul className="trio" data-reveal>
+              <li><span className="ticon">▶</span><b>Your coach watches your video</b><p>On the coach website, with every moment of the shot marked.</p></li>
+              <li><span className="ticon">✎</span><b>Notes on the exact moment</b><p>Written or voice notes, or a tick to agree with the app&apos;s note where it is right.</p></li>
+              <li><span className="ticon">●</span><b>You hear straight away</b><p>An alert when your shot is ready and when a coach note arrives.</p></li>
+            </ul>
           </div>
-        </Panel>
+        </section>
+
+        {/* What it looks at: the eight moments, kept small */}
+        <section className="panel tint" id="analysis">
+          <div className="wrap">
+            <Head eyebrow="What CricCoach looks at" title="Feedback on your own shot." text="CricCoach looks at eight moments of your shot, from your stance to your finish. Each one it can see clearly gets a photo from your video, a score from 1 to 5 and a short tip. If a moment is not clear, it says ‘Not shown’ instead of guessing." />
+            <ol className="mstrip" data-reveal>
+              {MOMENTS.map(m => (
+                <li key={m.n}>
+                  <span className="mfig"><Figure pose={m.pose} lines={false} ground={false} /></span>
+                  <small>{m.n}</small>
+                  <b>{m.name}</b>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
 
         {/* Filming guide */}
-        <Panel id="filming" wide visual={<div className="fdwrap"><FilmingDiagram /></div>}>
-          <Head eyebrow="Getting the video right" title="A better video helps CricCoach see more." text="Follow these five simple tips when recording your batting shot." />
-          <ol className="tips" data-reveal>
-            {FILMING_TIPS.map(([t, d], i) => (
-              <li key={t}><span>{String(i + 1).padStart(2, '0')}</span><div><b>{t}</b><p>{d}</p></div></li>
-            ))}
-          </ol>
-        </Panel>
+        <section className="panel" id="filming">
+          <div className="wrap">
+            <Head eyebrow="Filming tips" title="Set up your phone, then bat." text="Five simple tips for a video CricCoach can read well." />
+            <div className="fdwrap" data-reveal><FilmingDiagram /></div>
+            <ol className="tipgrid" data-reveal>
+              {FILMING_TIPS.map(([t, d], i) => (
+                <li key={t}><span>{i + 1}</span><b>{t}</b><p>{d}</p></li>
+              ))}
+            </ol>
+          </div>
+        </section>
 
         {/* Pricing */}
         <section className="panel tint" id="pricing">
           <div className="wrap">
-            <Head center eyebrow="Plans" title="Choose how many shots you want to review." text="Start with the free plan or choose a monthly plan that fits your practice." />
+            <Head eyebrow="Plans" title="Start free. Film more when you’re ready." text="Every plan includes scores, moment photos, tips and coach notes. Plans differ only in how many videos you can review each month." />
             <div className="plans" data-reveal>
               {PLANS.map(p => (
                 <div key={p.name} className={p.recommended ? 'plan rec' : 'plan'}>
@@ -179,7 +211,7 @@ export default function Home() {
         <section className="panel" id="faq">
           <div className="wrap pgrid faqgrid">
             <div>
-              <Head eyebrow="FAQ" title="Good questions. Clear answers." />
+              <Head center={false} eyebrow="FAQ" title="Questions, answered." />
               <div className="askcard" data-reveal>
                 <b>Something else?</b>
                 <p>Email us at <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a> and we will help.</p>
@@ -201,12 +233,12 @@ export default function Home() {
           <div className="wrap">
             <div className="ccard" data-reveal>
               <div>
-                <h2>Ready for your next net session?</h2>
-                <p>Film one shot. See your eight moments, your scores and what to work on next.</p>
+                <h2>Ready to bat better than yesterday?</h2>
+                <p>Film your next net session and see where your batting goes from here.</p>
                 <Store tone="light" />
               </div>
               <div className="cpeek" aria-hidden="true">
-                <IPhone width={280} label="The Footwork moment in the app, with a sample score"><MomentScreen m={MOMENTS[4]} /></IPhone>
+                <IPhone width={280} label="The progress screen in the app, with sample data"><ProgressScreen /></IPhone>
               </div>
             </div>
           </div>
@@ -218,7 +250,7 @@ export default function Home() {
         <div className="wrap footgrid">
           <div className="fbrand">
             <Logo tone="dark" />
-            <p>Your shot, moment by moment.</p>
+            <p>Better than yesterday, one shot at a time.</p>
           </div>
           <nav aria-label="Product">
             <b>Product</b>

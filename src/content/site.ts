@@ -12,9 +12,9 @@ export const LINKS = {
 export const STORE_CTA = 'Coming soon to the App Store';
 
 export const NAV = [
-  { href: '#how', label: 'How it works' },
-  { href: '#analysis', label: 'Batting analysis' },
-  { href: '#coaches', label: 'For coaches' },
+  { href: '#how', label: 'How it helps' },
+  { href: '#progress', label: 'Progress' },
+  { href: '#coaches', label: 'With your coach' },
   { href: '#pricing', label: 'Pricing' },
   { href: '#faq', label: 'FAQ' },
 ];
