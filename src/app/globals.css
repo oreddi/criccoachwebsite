@@ -379,8 +379,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .wmain { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
 .whead { display: flex; justify-content: space-between; align-items: center; }
 .whead b { color: var(--ink); font-size: 14px; }
-.wvideo { height: 150px; border-radius: 10px; background: linear-gradient(180deg, #E9F1EC 0%, #D6E6DC 100%); padding-top: 8px; }
+.wvideo { position: relative; height: 170px; border-radius: 10px; overflow: hidden; background: linear-gradient(180deg, #E9F1EC 0%, #D6E6DC 100%); padding: 6px 0 30px; }
 .wvideo .figure { height: 100%; margin: 0 auto; }
+.vbar { position: absolute; left: 8px; right: 8px; bottom: 6px; display: flex; align-items: center; gap: 8px; padding: 4px 9px; border-radius: 8px; background: rgba(11, 31, 26, .78); color: #fff; font-size: 10.5px; }
+.vbar em { font-style: normal; font-variant-numeric: tabular-nums; opacity: .85; }
+.vplay { position: relative; flex: none; width: 10px; height: 10px; }
+.vplay::before { content: ''; position: absolute; left: 1px; top: 0; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent #fff; }
+.vplay.on::before, .vplay.on::after { content: ''; position: absolute; top: 0; width: 3px; height: 10px; border: 0; background: #fff; border-radius: 1px; }
+.vplay.on::before { left: 1px; } .vplay.on::after { left: 6px; }
+.vtrack { position: relative; flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .28); }
+.vtrack i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--mint-2); }
 .wmoments { display: flex; flex-wrap: wrap; gap: 5px; }
 .wmoments span { font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 999px; background: #F0F2F0; color: var(--body); }
 .wmoments span.on { background: var(--green); color: #fff; }

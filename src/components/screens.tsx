@@ -3,6 +3,7 @@
 import Figure from './Figure';
 import { LogoMark } from './Logo';
 import { SampleTag } from './devices';
+import { CoachVideo } from './motion';
 import { COACH_NOTE, MOMENTS, SESSIONS, TREND, type Moment, type Tone } from '@/content/site';
 
 /* Joints of the batter in public/batter.png (384 x 635), as fractions of the picture. */
@@ -223,7 +224,7 @@ export function CoachNotesScreen() {
   );
 }
 
-/** The coach website: a player's shot, the moments, and a note being written on one of them. */
+/** The coach website: the player's video playing, the moments, and a note being written on one of them. */
 export function CoachWebScreen() {
   return (
     <div className="web">
@@ -234,7 +235,7 @@ export function CoachWebScreen() {
       </aside>
       <div className="wmain">
         <div className="whead"><b>Player A · Cover drive</b><SampleTag /></div>
-        <div className="wvideo"><Figure pose="head" focus="head" /></div>
+        <CoachVideo />
         <div className="wmoments">
           {MOMENTS.map(m => <span key={m.n} className={m.n === 2 ? 'on' : m.score ? '' : 'off'}>{m.name}</span>)}
         </div>

@@ -40,7 +40,7 @@ const KEYS = ['head', 'sh', 'el', 'hd', 'hip', 'fk', 'fa', 'bk', 'ba', 'bt'] as 
 const ease = (t: number) => (t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
 /** The pose at a time in the swing, with the ball coming in, meeting the bat and going away. */
-function poseAt(ms: number): Pose {
+export function poseAt(ms: number): Pose {
   let t = 0;
   for (let i = 1; i < SWING.length; i++) {
     const [to, d] = SWING[i];
@@ -73,4 +73,32 @@ export function SwingFigure({ playing, tone = 'dark', lines = false, ground = fa
     return () => cancelAnimationFrame(raf);
   }, [playing]);
   return <Figure pose="stance" shape={playing ? poseAt(ms) : undefined} tone={tone} lines={lines} ground={ground} />;
+}
+
+/** The player's video as the coach watches it on the coach website: the shot plays with body lines and a player bar. */
+export function CoachVideo() {
+  const [ref, inView] = useInView<HTMLDivElement>(0.2);
+  const reduce = useReducedMotion();
+  const playing = inView && !reduce;
+  const [ms, setMs] = useState(0);
+  useEffect(() => {
+    if (!playing) return;
+    let raf = 0;
+    const start = performance.now();
+    const tick = (now: number) => { setMs((now - start) % SWING_MS); raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [playing]);
+  const k = playing ? ms / SWING_MS : 0;
+  const total = Math.ceil(SWING_MS / 1000);
+  return (
+    <div className="wvideo" ref={ref}>
+      <Figure pose="stance" shape={playing ? poseAt(ms) : undefined} />
+      <div className="vbar" aria-hidden="true">
+        <span className={playing ? 'vplay on' : 'vplay'} />
+        <span className="vtrack"><i style={{ width: `${k * 100}%` }} /></span>
+        <em>0:0{Math.min(total, Math.floor(k * total) + 1)} / 0:0{total}</em>
+      </div>
+    </div>
+  );
 }

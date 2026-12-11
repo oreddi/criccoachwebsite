@@ -112,11 +112,11 @@ export default function Home() {
         {/* Coach connection */}
         <Panel id="coaches" tint flip wide visual={
           <div className="stagecard coachcard sendloop">
-            <Browser label="The CricCoach coach website, with a coach writing a sample note on one moment"><CoachWebScreen /></Browser>
+            <Browser label="The CricCoach coach website, with a player’s video playing and the coach writing a sample note on one moment"><CoachWebScreen /></Browser>
             <IPhone width={190} label="A player's phone showing a sample note from their coach" className="cphone"><CoachNotesScreen /></IPhone>
           </div>
         }>
-          <Head eyebrow="Better together" title="Your coach. Your shots. One shared view." text="Connect with your coach using their coach code. They can review your videos on the CricCoach coach website and send feedback on the exact moment of your shot." />
+          <Head eyebrow="Better together" title="Your coach. Your shots. One shared view." text="Connect with your coach using their coach code. They can watch your videos on the CricCoach coach website and send feedback on the exact moment of your shot." />
           <div className="rolelist" data-reveal>
             <div>
               <h3>For players</h3>
@@ -131,7 +131,7 @@ export default function Home() {
             <div>
               <h3>For coaches</h3>
               <ul>
-                <li><Check />View connected players&apos; videos on the coach website</li>
+                <li><Check />Watch connected players&apos; videos on the coach website</li>
                 <li><Check />Review the batting moments</li>
                 <li><Check />Send written or voice notes on the exact moment</li>
                 <li><Check />Agree with the app&apos;s note where it is right</li>
