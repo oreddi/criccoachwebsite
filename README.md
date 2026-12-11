@@ -35,6 +35,7 @@ npm run lint
 | `src/components/Screens.tsx` | The app screens drawn in HTML inside a phone frame, and the frame itself |
 | `src/components/Reveal.tsx` | The fade-in as sections scroll into view; off when the visitor asks for reduced motion |
 | `public/hero.jpg` | The batter illustration from the app |
+| `public/batter.png` | The batter silhouette from the app, drawn with body lines in the phone screens. Joint positions are in `J` in `Screens.tsx` |
 | `public/app-icon.png`, `public/favicon.png` | The app icon |
 
 ## Replacing a drawn screen with a real screenshot
