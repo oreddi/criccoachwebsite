@@ -89,7 +89,7 @@ export default function Home() {
         <section className="panel" id="how">
           <div className="wrap">
             <Head eyebrow="How it helps" title="A little better, every session." text="CricCoach fits around the practice you already do. Four simple steps, and then you go again." />
-            <ol className="loop" data-reveal>
+            <ol className="loop stagger" data-reveal>
               <li>
                 <div className="lvis"><IPhone landscape width={250} label="The app filming a batting shot"><RecordScreen /></IPhone></div>
                 <span className="lnum">1</span>
@@ -151,7 +151,7 @@ export default function Home() {
                 <IPhone width={200} label="A player's phone showing a sample note from their coach" className="cphone"><CoachNotesScreen /></IPhone>
               </div>
             </div>
-            <ul className="trio" data-reveal>
+            <ul className="trio stagger" data-reveal>
               <li><span className="ticon">▶</span><b>Your coach watches your video</b><p>On the coach website, with every moment of the shot marked.</p></li>
               <li><span className="ticon">✎</span><b>Notes on the exact moment</b><p>Written or voice notes, or a tick to agree with the app&apos;s note where it is right.</p></li>
               <li><span className="ticon">●</span><b>You hear straight away</b><p>An alert when your shot is ready and when a coach note arrives.</p></li>
@@ -163,7 +163,7 @@ export default function Home() {
         <section className="panel tint" id="analysis">
           <div className="wrap">
             <Head eyebrow="What CricCoach looks at" title="Feedback on your own shot." text="CricCoach looks at eight moments of your shot, from your stance to your finish. Each one it can see clearly gets a photo from your video, a score from 1 to 5 and a short tip. If a moment is not clear, it says ‘Not shown’ instead of guessing." />
-            <ol className="mstrip" data-reveal>
+            <ol className="mstrip stagger" data-reveal>
               {MOMENTS.map(m => (
                 <li key={m.n}>
                   <span className="mfig"><Figure pose={m.pose} lines={false} ground={false} /></span>
@@ -180,7 +180,7 @@ export default function Home() {
           <div className="wrap">
             <Head eyebrow="Filming tips" title="Set up your phone, then bat." text="Five simple tips for a video CricCoach can read well." />
             <div className="fdwrap" data-reveal><FilmingDiagram /></div>
-            <ol className="tipgrid" data-reveal>
+            <ol className="tipgrid stagger" data-reveal>
               {FILMING_TIPS.map(([t, d], i) => (
                 <li key={t}><span>{i + 1}</span><b>{t}</b><p>{d}</p></li>
               ))}
@@ -192,7 +192,7 @@ export default function Home() {
         <section className="panel tint" id="pricing">
           <div className="wrap">
             <Head eyebrow="Plans" title="Start free. Film more when you’re ready." text="Every plan includes scores, moment photos, tips and coach notes. Plans differ only in how many videos you can review each month." />
-            <div className="plans" data-reveal>
+            <div className="plans stagger" data-reveal>
               {PLANS.map(p => (
                 <div key={p.name} className={p.recommended ? 'plan rec' : 'plan'}>
                   <div className="ptop"><h3>{p.name}</h3>{p.recommended && <span className="badge">Recommended</span>}</div>
@@ -217,7 +217,7 @@ export default function Home() {
                 <p>Email us at <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a> and we will help.</p>
               </div>
             </div>
-            <div className="faq" data-reveal>
+            <div className="faq stagger" data-reveal>
               {FAQ.map(([q, a]) => (
                 <details key={q}>
                   <summary>{q}<span aria-hidden="true" /></summary>
