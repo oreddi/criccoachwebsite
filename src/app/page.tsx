@@ -1,10 +1,12 @@
 import FilmingDiagram from '@/components/FilmingDiagram';
+import HeroScene from '@/components/HeroScene';
+import HowStory from '@/components/HowStory';
 import Logo from '@/components/Logo';
 import MomentStudio from '@/components/MomentStudio';
 import Navbar from '@/components/Navbar';
 import Reveal from '@/components/Reveal';
 import { Browser, IPhone } from '@/components/devices';
-import { AnalysisScreen, Batter, CoachNotesScreen, CoachWebScreen, Dots, MomentScreen, ProgressScreen, RecordScreen } from '@/components/screens';
+import { AnalysisScreen, CoachNotesScreen, CoachWebScreen, MomentScreen, ProgressScreen } from '@/components/screens';
 import { BILLING, FAQ, FILMING_TIPS, LINKS, MOMENTS, NAV, PLAN_INCLUDES, PLANS, STORE_CTA } from '@/content/site';
 
 const APPLE = 'M14.6 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C4 4.8 2.4 5.8 1.5 7.4c-1.9 3.2-.5 8 1.3 10.6.9 1.3 1.9 2.7 3.3 2.6 1.3-.1 1.8-.8 3.4-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.9-1.1-2.9-4.4zM12 2.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z';
@@ -70,30 +72,20 @@ export default function Home() {
               </ul>
             </div>
             <div className="hvisual">
-              <div className="scene" aria-hidden="true">
-                <span className="lamp" />
-                <Batter className="hbatter" />
-                <span className="chip"><b>Stance</b><Dots n={4} tone="good" /><em>Sample</em></span>
-                <ol className="ticks">
-                  {MOMENTS.map(m => <li key={m.n} className={m.n === 1 ? 'on' : ''}><i />{m.n}</li>)}
-                </ol>
-              </div>
+              <HeroScene />
               <IPhone label="The CricCoach app showing a shot broken into eight moments, with sample scores" width={290} className="hphone"><AnalysisScreen /></IPhone>
             </div>
           </div>
         </section>
 
         {/* How it works */}
-        <Panel id="how" visual={
-          <div className="stagecard"><IPhone landscape width={500} label="Recording a batting shot in CricCoach, with the phone held sideways"><RecordScreen /></IPhone></div>
-        }>
-          <Head eyebrow="How it works" title="Film one shot, get your results." text="Getting started is simple." />
-          <ol className="steps" data-reveal>
-            <li><span>01</span><div><b>Record Swing</b><p>Film one batting shot using your iPhone.</p></div></li>
-            <li><span>02</span><div><b>Or upload from Gallery</b><p>Choose a batting video already saved on your phone.</p></div></li>
-            <li><span>03</span><div><b>Review your shot</b><p>See your eight moments, scores, photos and tips.</p></div></li>
-          </ol>
-        </Panel>
+        <section className="panel" id="how">
+          <div className="wrap">
+            <HowStory>
+              <Head eyebrow="How it works" title="Film one shot, get your results." text="Getting started is simple." />
+            </HowStory>
+          </div>
+        </section>
 
         {/* Batting analysis: the eight moments, one phone */}
         <section className="panel tint" id="analysis">
@@ -119,7 +111,7 @@ export default function Home() {
 
         {/* Coach connection */}
         <Panel id="coaches" tint flip wide visual={
-          <div className="stagecard coachcard">
+          <div className="stagecard coachcard sendloop">
             <Browser label="The CricCoach coach website, with a coach writing a sample note on one moment"><CoachWebScreen /></Browser>
             <IPhone width={190} label="A player's phone showing a sample note from their coach" className="cphone"><CoachNotesScreen /></IPhone>
           </div>

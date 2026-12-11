@@ -6,7 +6,7 @@ Earlier versions are kept in git: the 3D site in the branch `backup/3d-site` and
 
 ## Stack
 
-Next.js 16 (App Router), React 19 and TypeScript, prerendered as static content and ready for Vercel. No other dependencies. The font is Geist, loaded with `next/font/google`. The only browser scripts are the navigation (menu and scroll state), the moment picker and the fade-in as sections arrive.
+Next.js 16 (App Router), React 19 and TypeScript, prerendered as static content and ready for Vercel. No other dependencies. The font is Geist, loaded with `next/font/google`. The browser scripts are the navigation, the fade-in as sections arrive, and the story animations (hero, how it works, moment picker). Animations run only while on screen and stop for visitors who ask their device for less motion; the coach note loop and session rows are CSS only.
 
 ## Run it
 
@@ -34,7 +34,10 @@ npm run lint
 | `src/components/Figure.tsx` | The batter figure in eight poses, with body lines |
 | `src/components/devices.tsx` | iPhone frame, browser frame and the "Sample" tag |
 | `src/components/screens.tsx` | The app screens recreated in HTML: analysis, moment detail, record, gallery, progress, coach notes, coach website |
-| `src/components/MomentStudio.tsx` | Eight moment cards beside one phone; the selected moment shows in the phone |
+| `src/components/MomentStudio.tsx` | Eight moment cards beside one phone; the selected moment shows in the phone; plays through the moments by itself until tapped |
+| `src/components/HowStory.tsx` | How it works: the phone films a swing, checks it, shows the scores, then the gallery path; the matching step lights up |
+| `src/components/HeroScene.tsx` | Hero picture: a marker walks through the eight moments with sample scores |
+| `src/components/motion.tsx` | Shared motion: on-screen check, reduced-motion check, the animated batting swing |
 | `src/components/FilmingDiagram.tsx` | The camera position diagram |
 | `public/batter.png` | The batter silhouette from the app |
 

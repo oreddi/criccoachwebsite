@@ -3,8 +3,8 @@ import type { PoseKey } from '@/content/site';
 /* Pictogram-style batter, one pose per moment, facing right (towards the bowler).
    Drawn in a 120 x 140 box with the ground at y = 132. The thin lines and dots on top are the body lines. */
 
-type P = readonly [number, number];
-type Pose = { head: P; sh: P; el: P; hd: P; hip: P; fk: P; fa: P; bk: P; ba: P; bt: P; ball?: P };
+export type P = readonly [number, number];
+export type Pose = { head: P; sh: P; el: P; hd: P; hip: P; fk: P; fa: P; bk: P; ba: P; bt: P; ball?: P };
 
 const FRONT_LEGS = { fk: [82, 100], fa: [92, 128], bk: [52, 103], ba: [42, 128] } as const;
 
@@ -19,15 +19,17 @@ export const POSES: Record<PoseKey, Pose> = {
   balance: { head: [75, 26], sh: [70, 42], el: [81, 38], hd: [77, 25], hip: [64, 77], fk: [82, 101], fa: [90, 128], bk: [57, 102], ba: [51, 124], bt: [52, 10] },
 };
 
-const lerp = (a: P, b: P, t: number): P => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+export const lerp = (a: P, b: P, t: number): P => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 
-export default function Figure({ pose, tone = 'light', lines = true, ground = true, focus, className }: {
-  pose: PoseKey; tone?: 'light' | 'dark'; lines?: boolean; ground?: boolean;
+export default function Figure({ pose, shape, tone = 'light', lines = true, ground = true, focus, className }: {
+  pose: PoseKey;
+  /** A pose given point by point, used while the figure is moving between poses. */
+  shape?: Pose; tone?: 'light' | 'dark'; lines?: boolean; ground?: boolean;
   /** Draws a ring round the part of the body this moment is about. */
   focus?: 'head' | 'feet' | 'hands';
   className?: string;
 }) {
-  const p = POSES[pose];
+  const p = shape ?? POSES[pose];
   const near = tone === 'dark' ? '#E9F0EC' : '#1B3352';
   const far = tone === 'dark' ? '#9DB5A9' : '#5B7598';
   const bat = tone === 'dark' ? '#E2C48E' : '#C59A5B';
