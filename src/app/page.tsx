@@ -5,7 +5,7 @@ import MomentStudio from '@/components/MomentStudio';
 import Navbar from '@/components/Navbar';
 import Reveal from '@/components/Reveal';
 import { Browser, IPhone } from '@/components/devices';
-import { AnalysisScreen, CoachNotesScreen, CoachWebScreen, MomentScreen, ProgressScreen } from '@/components/screens';
+import { AnalysisScreen, Batter, CoachNotesScreen, CoachWebScreen, Dots, MomentScreen, ProgressScreen } from '@/components/screens';
 import { BILLING, FAQ, FILMING_TIPS, LINKS, MOMENTS, NAV, PLAN_INCLUDES, PLANS, STORE_CTA } from '@/content/site';
 
 const APPLE = 'M14.6 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C4 4.8 2.4 5.8 1.5 7.4c-1.9 3.2-.5 8 1.3 10.6.9 1.3 1.9 2.7 3.3 2.6 1.3-.1 1.8-.8 3.4-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.9-1.1-2.9-4.4zM12 2.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z';
@@ -59,15 +59,27 @@ export default function Home() {
           <div className="wrap pgrid">
             <div className="htext">
               <h1>Every moment of your shot, scored.</h1>
-              <p className="lede">CricCoach is an iPhone app for cricket batting. Film one shot and see its eight key moments, a score for each clear moment, and what to work on next.</p>
+              <p className="lede">Film one batting shot on your iPhone. CricCoach breaks it into eight key moments, shows you what went well and what to work on.</p>
               <div className="ctas">
                 <Store />
                 <a className="textlink" href="#how">See how it works <span aria-hidden="true">→</span></a>
               </div>
+              <ul className="facts">
+                <li><b>1</b>video of one shot</li>
+                <li><b>8</b>key moments</li>
+                <li><b>1–5</b>score for each moment</li>
+              </ul>
             </div>
-            <div className="pvisual">
-              <div className="stagecard"><IPhone width={300} label="The CricCoach result screen: a shot broken into eight moments, with sample scores and what to work on"><AnalysisScreen /></IPhone></div>
-              <p className="note-sample center">Sample data</p>
+            <div className="hvisual">
+              <div className="scene" aria-hidden="true">
+                <span className="lamp" />
+                <Batter className="hbatter" />
+                <span className="chip"><b>Stance</b><Dots n={4} tone="good" /><em>Sample</em></span>
+                <ol className="ticks">
+                  {MOMENTS.map(m => <li key={m.n} className={m.n === 1 ? 'on' : ''}><i />{m.n}</li>)}
+                </ol>
+              </div>
+              <IPhone label="The CricCoach app showing a shot broken into eight moments, with sample scores" width={290} className="hphone"><AnalysisScreen /></IPhone>
             </div>
           </div>
         </section>

@@ -6,7 +6,7 @@ Earlier versions are kept in git: the 3D site in the branch `backup/3d-site` and
 
 ## Stack
 
-Next.js 16 (App Router), React 19 and TypeScript, prerendered as static content and ready for Vercel. No other dependencies. The font is Geist, loaded with `next/font/google`. The browser scripts are the navigation, the fade-in as sections arrive, and the story animations (how it works, moment picker, coach video). The hero is still: headline, plain explanation and the app's result screen. Animations run only while on screen and stop for visitors who ask their device for less motion; the coach note loop and session rows are CSS only.
+Next.js 16 (App Router), React 19 and TypeScript, prerendered as static content and ready for Vercel. No other dependencies. The font is Geist, loaded with `next/font/google`. The browser scripts are the navigation, the fade-in as sections arrive, and the story animations (how it works, moment picker, coach video). The hero is still: the batter picture with the app phone in front and the 1 / 8 / 1–5 facts, with no animation. Animations run only while on screen and stop for visitors who ask their device for less motion; the coach note loop and session rows are CSS only.
 
 ## Run it
 

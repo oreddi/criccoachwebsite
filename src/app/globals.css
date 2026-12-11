@@ -99,10 +99,29 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* hero */
 .hero { background: radial-gradient(45% 60% at 82% 45%, rgba(14, 122, 79, .09) 0%, rgba(14, 122, 79, 0) 70%), var(--tint); }
+.hero .pgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
 .hero h1 { max-width: 11ch; }
 .lede { font-size: clamp(18px, 1.55vw, 21px); line-height: 1.55; margin: 28px 0 38px; max-width: 30em; color: var(--muted); }
 .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 26px; }
 .hero .textlink { color: var(--ink); }
+.facts { display: flex; flex-wrap: wrap; gap: 20px 44px; margin-top: 52px; padding-top: 28px; border-top: 1px solid var(--line-2); max-width: 520px; }
+.facts li { font-size: 14px; color: var(--muted); }
+.facts b { display: block; font-size: 34px; line-height: 1.1; letter-spacing: -.04em; color: var(--ink); }
+.hvisual { position: relative; height: clamp(520px, 46vw, 640px); }
+.scene { position: absolute; inset: 0 0 0 30%; border-radius: 32px; overflow: hidden; background: radial-gradient(55% 60% at 62% 34%, #2F4F43 0%, #1A342C 45%, #0F241E 100%); box-shadow: 0 40px 80px -40px rgba(11, 31, 26, .5); }
+.scene::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px); background-size: 28px 28px; mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 70%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 70%, transparent 100%); }
+.scene::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(180deg, rgba(14, 59, 44, 0) 0%, #0E3B2C 30%, #0B3125 100%); }
+.lamp { position: absolute; right: 12%; top: -60px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 231, 184, .38) 0%, rgba(255, 231, 184, 0) 65%); }
+.hbatter { position: absolute; z-index: 1; right: 16%; bottom: 13%; height: 70%; --sil: #050D0A; }
+.chip { position: absolute; z-index: 2; right: 7%; top: 16%; display: inline-flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: rgba(8, 19, 15, .9); color: #fff; font-size: 13px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.chip em { font-style: normal; font-size: 11px; color: #FFB48F; }
+.ticks { position: absolute; z-index: 2; left: 34%; right: 7%; bottom: 5%; display: flex; justify-content: space-between; }
+.ticks::before { content: ''; position: absolute; left: 6px; right: 6px; top: 6px; height: 1.5px; background: rgba(255, 255, 255, .2); }
+.ticks li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, .5); }
+.ticks i { width: 13px; height: 13px; border-radius: 50%; background: #1B3A30; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35); }
+.ticks li.on { color: #fff; }
+.ticks li.on i { background: var(--mint-2); box-shadow: 0 0 0 5px rgba(110, 231, 168, .2); }
+.hphone { position: absolute !important; z-index: 3; left: 0; top: 50%; transform: translateY(-50%); }
 
 
 /* numbered lists (how it works, filming tips) */
@@ -464,9 +483,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .navlinks, .nav .navin > .navcta { display: none; }
   .menubtn { display: block; }
   .panel { min-height: 0; padding: 112px 0 80px; }
-  .pgrid, .pgrid.wide, .pgrid.flip.wide, .faqgrid { grid-template-columns: minmax(0, 1fr); }
+  .pgrid, .pgrid.wide, .pgrid.flip.wide, .hero .pgrid, .faqgrid { grid-template-columns: minmax(0, 1fr); }
   .pgrid > .pvisual, .pgrid.flip > .pvisual { order: 2; }
   .hero h1 { max-width: 12ch; }
+  .hvisual { height: 600px; max-width: 640px; width: 100%; margin: 0 auto; }
   .stagecard { min-height: 0; }
   .story .ptext { display: contents; }
   .story .head { order: 0; margin-bottom: 0; }
@@ -488,6 +508,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .panel { padding: 96px 0 64px; }
   h1 { font-size: clamp(42px, 12vw, 54px); }
   .lede { margin: 22px 0 30px; }
+  .facts { flex-wrap: nowrap; gap: 22px; margin-top: 36px; }
+  .facts li { font-size: 13px; line-height: 1.35; }
+  .facts b { font-size: 28px; }
+  .hvisual { margin-top: 4px; height: 548px; }
+  .scene { inset: 0; }
+  .hbatter, .chip, .ticks { display: none; }
+  .hphone { --w: 240px !important; left: 50%; top: 24px; transform: translateX(-50%); }
   .ctas { gap: 18px; }
   .uthumb { display: none; }
   .urow { flex-direction: column; align-items: flex-start; gap: 8px; }
