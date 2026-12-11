@@ -6,7 +6,7 @@ Earlier versions are kept in git: the 3D site in the branch `backup/3d-site` and
 
 ## Stack
 
-Next.js 16 (App Router), React 19 and TypeScript, prerendered as static content and ready for Vercel. No other dependencies. The font is Geist, loaded with `next/font/google`. The browser scripts are the navigation, the fade-in as sections arrive, and the story animations (hero, how it works, moment picker). Animations run only while on screen and stop for visitors who ask their device for less motion; the coach note loop and session rows are CSS only.
+Next.js 16 (App Router), React 19 and TypeScript, prerendered as static content and ready for Vercel. No other dependencies. The font is Geist, loaded with `next/font/google`. The browser scripts are the navigation, the fade-in as sections arrive, and the story animations (hero demo, how it works, moment picker, coach video). Animations run only while on screen and stop for visitors who ask their device for less motion; the coach note loop and session rows are CSS only.
 
 ## Run it
 
@@ -36,7 +36,7 @@ npm run lint
 | `src/components/screens.tsx` | The app screens recreated in HTML: analysis, moment detail, record, gallery, progress, coach notes, coach website |
 | `src/components/MomentStudio.tsx` | Eight moment cards beside one phone; the selected moment shows in the phone; plays through the moments by itself until tapped |
 | `src/components/HowStory.tsx` | How it works: the phone films a swing, checks it, shows the scores, then the gallery path; the matching step lights up |
-| `src/components/HeroScene.tsx` | Hero picture: a marker walks through the eight moments with sample scores |
+| `src/components/HeroDemo.tsx` | The hero: a shot plays in slow motion, stops at each of the eight moments with its sample score and tip, then shows the result; the three steps on the left light up in step, and each timeline dot can be tapped |
 | `src/components/motion.tsx` | Shared motion: on-screen check, reduced-motion check, the animated batting swing |
 | `src/components/FilmingDiagram.tsx` | The camera position diagram |
 | `public/batter.png` | The batter silhouette from the app |
