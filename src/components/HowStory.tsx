@@ -81,7 +81,7 @@ export default function HowStory({ children }: { children: React.ReactNode }) {
     <div className="pgrid story" ref={ref}>
       <div className="pvisual" data-reveal>
         <div className="stagecard">
-          <IPhone landscape width={500} label="CricCoach filming a batting shot, checking it, and showing a score for each moment (sample)">
+          <IPhone landscape width={430} label="CricCoach filming a batting shot, checking it, and showing a score for each moment (sample)">
             <div key={at} className="swap"><Screen stage={stage} playing={inView && !reduce} /></div>
           </IPhone>
         </div>

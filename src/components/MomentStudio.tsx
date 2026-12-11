@@ -23,7 +23,7 @@ export default function MomentStudio({ children }: { children: React.ReactNode }
     <div className="pgrid flip story" ref={ref}>
       <div className="pvisual" data-reveal>
         <div className="stagecard" id="moment-panel" role="tabpanel">
-          <IPhone label={`The ${m.name} moment in the app, with a sample score and tip`} width={280}>
+          <IPhone label={`The ${m.name} moment in the app, with a sample score and tip`} width={240}>
             <div key={m.n} className="swap"><MomentScreen m={m} /></div>
           </IPhone>
         </div>

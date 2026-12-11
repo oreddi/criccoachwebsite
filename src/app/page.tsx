@@ -79,7 +79,7 @@ export default function Home() {
                   {MOMENTS.map(m => <li key={m.n} className={m.n === 1 ? 'on' : ''}><i />{m.n}</li>)}
                 </ol>
               </div>
-              <IPhone label="The CricCoach app showing a shot broken into eight moments, with sample scores" width={290} className="hphone"><AnalysisScreen /></IPhone>
+              <IPhone label="The CricCoach app showing a shot broken into eight moments, with sample scores" width={260} className="hphone"><AnalysisScreen /></IPhone>
             </div>
           </div>
         </section>
@@ -104,7 +104,7 @@ export default function Home() {
 
         {/* Progress */}
         <Panel id="progress" visual={
-          <><div className="stagecard"><IPhone width={280} label="The progress screen with a sample score trend and recent sessions"><ProgressScreen /></IPhone></div><p className="note-sample center">Sample data</p></>
+          <><div className="stagecard"><IPhone width={240} label="The progress screen with a sample score trend and recent sessions"><ProgressScreen /></IPhone></div><p className="note-sample center">Sample data</p></>
         }>
           <Head eyebrow="Your journey" title="See how your batting changes over time." text="Every video adds to your history, giving you a way to look back at your sessions and see how your scores change." />
           <ul className="features" data-reveal>
@@ -119,7 +119,7 @@ export default function Home() {
         <Panel id="coaches" tint flip wide visual={
           <div className="stagecard coachcard sendloop">
             <Browser label="The CricCoach coach website, with a player’s video playing and the coach writing a sample note on one moment"><CoachWebScreen /></Browser>
-            <IPhone width={190} label="A player's phone showing a sample note from their coach" className="cphone"><CoachNotesScreen /></IPhone>
+            <IPhone width={170} label="A player's phone showing a sample note from their coach" className="cphone"><CoachNotesScreen /></IPhone>
           </div>
         }>
           <Head eyebrow="Better together" title="Your coach. Your shots. One shared view." text="Connect with your coach using their coach code. They can watch your videos on the CricCoach coach website and send feedback on the exact moment of your shot." />
@@ -206,7 +206,7 @@ export default function Home() {
                 <Store tone="light" />
               </div>
               <div className="cpeek" aria-hidden="true">
-                <IPhone width={280} label="The Footwork moment in the app, with a sample score"><MomentScreen m={MOMENTS[4]} /></IPhone>
+                <IPhone width={250} label="The Footwork moment in the app, with a sample score"><MomentScreen m={MOMENTS[4]} /></IPhone>
               </div>
             </div>
           </div>
