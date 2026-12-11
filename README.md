@@ -1,12 +1,12 @@
 # CricCoach website
 
-The public marketing site for CricCoach. One page: a dark opening with three of the app's screens, then a light page with how it works, a grid of features, plans, questions and a closing call. It shows the app's main screens: the result of one shot, the eight moments, progress and coach notes.
+The public marketing site for CricCoach, an iPhone app that gives cricket batting feedback from one video. It is one static page with 13 sections: navigation, hero, product introduction, the eight moments, what the player receives, how it works, progress, coach connection, filming guide, pricing, FAQ, closing call and footer.
 
-The earlier 3D version of the site is kept in the branch `backup/3d-site` and the tag `v1-3d-site`.
+Earlier versions are kept in git: the 3D site in the branch `backup/3d-site` and the tag `v1-3d-site`.
 
 ## Stack
 
-Next.js 16 (App Router), React 19 and TypeScript. The page is plain HTML and CSS, prerendered as static content. The only browser script fades sections in as they scroll into view. The font is Inter, loaded with `next/font/google`.
+Next.js 16 (App Router), React 19 and TypeScript, prerendered as static content and ready for Vercel. No other dependencies. The font is Geist, loaded with `next/font/google`. The only browser scripts are the navigation (menu and scroll state), the moment picker and the fade-in as sections arrive.
 
 ## Run it
 
@@ -14,45 +14,45 @@ Needs Node 20 or newer.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000, reloads as you edit
-```
-
-Production build:
-
-```bash
-npm run build
-npm start          # serves the built site on http://localhost:3000
+npm run dev        # http://localhost:3000
+npm run build      # production build, also type-checks
+npm start          # serves the build on http://localhost:3000
 npm run lint
 ```
 
-## Files
+## Where things are
 
 | File | What it holds |
 | --- | --- |
-| `src/app/page.tsx` | All page text: navigation, hero, how it works, features, filming tips, plans, questions, footer, and the links to support, privacy and terms |
-| `src/app/globals.css` | All styling. Colours are at the top in `:root` and match the app's own palette |
-| `src/app/layout.tsx` | Font, page title, description and icon |
-| `src/components/Screens.tsx` | The app screens drawn in HTML inside a phone frame, and the frame itself |
-| `src/components/Reveal.tsx` | The fade-in as sections scroll into view; off when the visitor asks for reduced motion |
-| `public/hero.jpg` | The batter illustration from the app |
-| `public/batter.png` | The batter silhouette from the app, drawn with body lines in the phone screens. Joint positions are in `J` in `Screens.tsx` |
-| `public/app-icon.png`, `public/favicon.png` | The app icon |
+| `src/content/site.ts` | All facts and repeated copy: links, the eight moments and their sample scores and tips, filming tips, plans, billing line, FAQ |
+| `src/app/page.tsx` | The 13 sections in order, with each section's headline and text |
+| `src/app/globals.css` | The design system (colours and type at the top) and every section's layout |
+| `src/app/layout.tsx` | Font, page title, description, Open Graph and Twitter details |
+| `src/app/icon.svg`, `opengraph-image.tsx`, `twitter-image.tsx` | Favicon and the images shown when the site is shared |
+| `src/components/Logo.tsx` | The temporary CricCoach logo (mark and wordmark). Replace this one file to change the brand everywhere |
+| `src/components/Navbar.tsx` | Sticky navigation and the mobile menu |
+| `src/components/Figure.tsx` | The batter figure in eight poses, with body lines |
+| `src/components/devices.tsx` | iPhone frame, browser frame and the "Sample" tag |
+| `src/components/screens.tsx` | The app screens recreated in HTML: analysis, moment detail, record, gallery, progress, coach notes, coach website |
+| `src/components/MomentExplorer.tsx` | Pick a moment, the phone shows it |
+| `src/components/FilmingDiagram.tsx` | The camera position diagram |
+| `public/batter.png` | The batter silhouette from the app |
 
-## Replacing a drawn screen with a real screenshot
+## Real screenshots and photos
 
-The phones show HTML copies of the app screens. They use the app's own wording and sample numbers. To use a real screenshot instead, put the image in `public/` and swap the screen inside its `Phone` in `src/app/page.tsx`:
+The phones show recreated screens. To use a real screenshot, put it in `public/` and pass it to the frame instead of a screen component:
 
 ```tsx
-<Phone label="The CricCoach result screen"><img src="/result.png" alt="" className="screen" /></Phone>
+<IPhone label="The CricCoach results screen" width={290}><img className="shot-img" src="/results.png" alt="" /></IPhone>
 ```
 
-Screenshots should be 1179 × 2556 pixels or another iPhone portrait size.
+The site has no photographs yet, because there are none the company owns or has licensed. The hero scene (`.scene` in `page.tsx`) is the place for a real batting photo when there is one.
 
 ## Content rules
 
-- All scores, trends and coach notes on the screens are sample data. Each phone has a "Sample" caption under it; keep those captions.
-- Plan prices and video limits must match the App Store listing: Free 3, Basic $4.99 for 10, Pro $9.99 for 30 videos a month.
-- The filming tips follow the app's camera guide (`filmingTips.ts` in the app). They do not use the words "side-on" or "front-on", because coaches read them in opposite ways.
-- The app is for cricketers of all ages. Players under 13 have a parent or guardian set up the account.
-- The app is not live yet, so the store badges say "Coming soon to the App Store". Swap in the real App Store link when the app is approved.
-- No reviews, ratings or testimonials until real ones exist.
+- Every score, chart, note and session on screen is sample data and carries a "Sample" tag or caption.
+- No reviews, ratings, user counts, endorsements, accuracy or improvement claims, launch dates or analysis times.
+- The store badges and plan buttons say "Coming soon to the App Store" and are not links until the app is live.
+- Prices, video limits and FAQ answers must match the App Store listing and the app.
+- The filming tips must match the app's camera guide word for word. Do not use camera-angle words such as "side-on" or "front-on" anywhere.
+- The app is for cricketers of all ages; players under 13 need a parent or guardian to set up the account.
