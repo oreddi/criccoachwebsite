@@ -18,7 +18,7 @@ export default function Image() {
           <span style={{ fontSize: 40, fontWeight: 700 }}>CricCoach</span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-          <span style={{ fontSize: 96, fontWeight: 800, lineHeight: 1.0, letterSpacing: -3, display: 'flex' }}>Bat better than yesterday<span style={{ color: '#E8913A' }}>.</span></span>
+          <span style={{ fontSize: 96, fontWeight: 800, lineHeight: 1.0, letterSpacing: -3 }}>Bat better than yesterday.</span>
           <span style={{ fontSize: 30, color: '#6B7280' }}>Film a shot. See what went well and the one thing to work on next. Coming soon to the App Store.</span>
         </div>
       </div>

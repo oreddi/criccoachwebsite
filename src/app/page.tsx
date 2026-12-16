@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- plain images keep the design's exact sizing and fades */
 import type { CSSProperties } from 'react';
 import PageMotion from '@/components/PageMotion';
+import { SiteFooter, SiteHeader, Store } from '@/components/SiteChrome';
 
 const MOMENTS = ['Stance', 'Head at stance', 'Trigger', 'Backlift', 'Footwork', 'Contact', 'Follow-through', 'Balance'];
 const CHECKPOINTS = ['Stance 2.0s', 'Trigger 4.4s', 'Backlift 5.9s', 'Footwork 6.2s', 'Contact 6.7s', 'Follow-through 7.4s', 'Balance 7.9s'];
@@ -43,18 +44,10 @@ function Phone({ src, alt, className = '', style }: { src: string; alt: string; 
   );
 }
 
-function Store() {
-  return <span className="store"><small>Coming soon to the</small>App Store</span>;
-}
-
 export default function Home() {
   return (
     <>
-      <header><div className="wrap">
-        <span className="logo">CricCoach<i></i></span>
-        <a href="#how">How it works</a><a href="#coach">Coaches</a><a href="#filming">Filming</a><a href="#plans">Plans</a>
-        <span className="soon">Coming soon</span>
-      </div></header>
+      <SiteHeader />
 
       <main>
         <section className="hero"><div className="wrap">
@@ -212,11 +205,7 @@ export default function Home() {
         </div></section>
       </main>
 
-      <footer><div className="wrap">
-        <h2>Better than yesterday<span className="dot">.</span></h2>
-        <div className="row"><p>CricCoach is your batting companion, for players, parents and coaches.</p><Store /></div>
-        <div className="legal"><span>App screens are from a test account. Kit photos: Manoj Poosam and Mahafuzur Rahman on Pexels. © 2026 Altrun Sports LLC. Apple and App Store are trademarks of Apple Inc.</span><span>Support · Privacy · Terms · info@altrunsports.com</span></div>
-      </div></footer>
+      <SiteFooter />
 
       <PageMotion />
     </>
